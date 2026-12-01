@@ -17,7 +17,7 @@ const nextConfig = {
       },
       {
         source:
-          '/:path((?!explanations|tools|static|_next|favicon\\.svg|hsb\\.jpg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|opengraph-image|apple-icon).+)',
+          '/:path((?!tools|static|_next|favicon\\.svg|hsb\\.jpg|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|opengraph-image|apple-icon).+)',
         destination: '/',
         permanent: true,
       },

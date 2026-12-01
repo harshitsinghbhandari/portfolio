@@ -58,15 +58,6 @@ export default function HomePage() {
               className={externalLinkClass}
             >
               Orchestrator Inc
-            </a>{' '}
-            and explore new ideas through{' '}
-            <a
-              href="https://github.com/agentlab-in"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={externalLinkClass}
-            >
-              AgentLab
             </a>
             . Outside of that, I study Industrial Engineering and Operations Research at{' '}
             <a
@@ -80,19 +71,6 @@ export default function HomePage() {
             .
           </p>
         </div>
-      </section>
-
-      <section className="mt-16 md:mt-20" aria-labelledby="explanations-heading">
-        <h2 id="explanations-heading" className="label">
-          Explanations
-        </h2>
-        <p className="mt-5 text-[17px] leading-[1.6] text-muted">
-          I occasionally publish technical explanations of systems I build, design
-          decisions, and ideas around AI agents and infrastructure.
-        </p>
-        <a href="/explanations" className={`${externalLinkClass} mt-4 inline-block text-[16px]`}>
-          View explanations →
-        </a>
       </section>
 
       <section className="mt-16 md:mt-20" aria-labelledby="selected-work-heading">
@@ -142,64 +120,6 @@ export default function HomePage() {
               <p>
                 I built it to make common academic workflows faster and easier to use
                 without navigating through the portal’s dated interface.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="mt-16 md:mt-20" aria-labelledby="agentlab-heading">
-        <h2 id="agentlab-heading" className="label">
-          AgentLab
-        </h2>
-        <div className="mt-7 divide-y divide-border">
-          <article className="pb-9">
-            <h3 className="text-[20px] font-semibold tracking-tight text-text">
-              <a
-                href="https://sennight.agentlab.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={externalLinkClass}
-              >
-                Sennight
-              </a>
-            </h3>
-            <div className="mt-3 space-y-3 text-[17px] leading-[1.6] text-muted">
-              <p>
-                Sennight is a flexible calendar agent that plans my week around time quotas
-                instead of fixed schedules.
-              </p>
-              <p>
-                I set how much time I want to spend on each area, report what I actually
-                completed through Discord, and it redistributes the remaining work as the
-                week changes.
-              </p>
-            </div>
-          </article>
-
-          <article className="pt-9">
-            <h3 className="text-[20px] font-semibold tracking-tight text-text">
-              <a
-                href="https://github.com/agentlab-in/pages"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={externalLinkClass}
-              >
-                Pages
-              </a>
-            </h3>
-            <div className="mt-3 space-y-3 text-[17px] leading-[1.6] text-muted">
-              <p>
-                Pages is a one-command way to publish work created by AI agents as a
-                shareable website.
-              </p>
-              <p>
-                I built it because local files are awkward to revisit or share, while
-                traditional hosting adds unnecessary deployment steps. With{' '}
-                <code className="font-mono text-[0.925em] text-text">
-                  {'alab pages put {folder}'}
-                </code>
-                , the folder is published and ready to share.
               </p>
             </div>
           </article>
