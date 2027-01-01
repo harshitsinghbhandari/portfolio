@@ -4,15 +4,12 @@ Guidance for AI agents working on this repo. Read this before editing.
 
 ## Project Overview
 
-Harshit Singh's one-page personal site, live at `hsbhandari.com`. Hosted
-on Vercel, deployed automatically from `main`. Next.js 14 (App Router),
-Tailwind CSS, Geist Sans and Geist Mono via the `geist` package.
+Harshit Singh's one-page personal site, live at `hsbhandari.com`. Plain
+static HTML in `public/`: no framework, no dependencies, no build step. Hosted
+on Vercel, deployed automatically from `main`.
 
-The only site route is `/`. Every other path 308-redirects
-to `/` via `next.config.mjs`, except `/tools` and `/static`, which `vercel.json`
-redirects to subdomains at the Vercel edge, and the meta endpoints:
-`robots.txt`, `sitemap.xml`, `llms.txt`, `manifest.webmanifest`,
-`opengraph-image`, `apple-icon`.
+The only page is `/`. `vercel.json` redirects every other path to `/`, except
+`/tools` and `/static` (sent to subdomains) and the files in `public/`.
 
 ## Ironclad Rules
 
@@ -51,85 +48,40 @@ the change at all.
 
 ## Key Paths
 
-- `app/page.tsx`: the homepage. Name plus bio paragraphs
-  written by Harshit (see rule 1). Emits `Person` and `WebSite` JSON-LD.
-- `app/layout.tsx`: global shell. Loads Geist Sans and Geist Mono via
-  `next/font` (`geist/font/sans`, `geist/font/mono`), sets `dark` class and
-  `color-scheme: dark`, mounts `Navbar` and `Footer` around
-  `<main id="main">`, includes a skip-to-content link.
-- `app/opengraph-image.tsx`, `app/apple-icon.tsx`: root OG image and Apple
-  touch icon, generated with `next/og` `ImageResponse`.
-- `app/sitemap.ts`: just `/`.
-- `app/robots.ts`: allows `*` plus an explicit allowlist of AI/answer-engine
-  crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, etc.), points
-  at `/sitemap.xml`.
-- `app/manifest.ts`: PWA manifest.
-- `app/llms.txt/route.ts`: plain-text LLM-facing summary (bio, profile
-  links), statically generated.
-- `next.config.mjs`: redirects every path to `/` except the meta
-  endpoints above and `/tools`, `/static` (handled by `vercel.json`).
-
-### Components
-
-Only two components exist.
-
-- `components/Navbar.tsx`: text nav bar: wordmark "Harshit Singh" left,
-  `GitHub / X` links right, hairline divider below.
-- `components/Footer.tsx`: link row (GitHub, X, LinkedIn, Email) plus a
-  copyright line, above a hairline.
-
-### Data / lib
-
-- `lib/person.ts`: `SITE_URL`, `PERSON_ID`, `personLd` (schema.org `Person`
-  JSON-LD).
-
-### Design system
-
-- `tailwind.config.ts`: color tokens `bg` (`#000000`), `surface`
-  (`#0d0d0f`), `border` (`#242428`), `text` (`#ededf0`), `muted`
-  (`#8f8f97`), `subtle` (`#5c5c63`), `accent` (`#9d8cf0`, lavender). Font
-  families `sans`/`mono` map to the Geist CSS variables; there is no
-  `serif` family. A `2xs` font size for mono labels. `maxWidth.page` is
-  `768px`.
-- `app/globals.css`: `.container-page`, `.label`, `.hairline`. No article
-  typography classes; there is no MDX content left to style.
+- `public/index.html`: the whole page, including styles, meta tags and JSON-LD.
+- `public/campus-sunset.webp`: game screenshot in the Made-up worlds section.
+- `public/hsb.jpg`: portrait referenced by the JSON-LD `Person`.
+- `public/opengraph-image.png`: 1200x630 shot of the header, with the barbell shortened to fit.
+  Retake it if the header or barbell changes.
+- `public/llms.txt`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`,
+  `favicon.svg`, `apple-icon.png`: metadata. The site description is repeated
+  in `index.html`, `llms.txt` and the manifest, so change them together.
+- `vercel.json`: static output config and all redirects. **Any new file in
+  `public/` must be added to the exclusion list in the last redirect**, or it
+  will redirect to `/`.
 
 ## Commands
 
 ```bash
-npm install
-npm run dev
-npm run build
-npm run lint
+python3 -m http.server 8000 -d public
 ```
-
-Always run `npm run build` before pushing. Vercel will reject a broken build
-but it is faster to catch locally.
 
 ## Style Notes
 
-- Visual aesthetic: near-black background (`#000000`), Geist Sans body copy,
-  restrained lavender accent (`#9d8cf0`) used only for links, hover states,
-  and small marks, never as a large fill. Editorial and minimal, not bold or
-  oversized.
-- Prefer existing utility classes and tokens from `tailwind.config.ts` and
-  `globals.css` before inventing new ones.
-- Animation defaults: CSS transitions for hover states. `globals.css` gates
-  all animation/transition/scroll behavior under
-  `prefers-reduced-motion: reduce`.
-- Headings use ordinary Tailwind text-size utilities (`text-4xl`, etc.), not
-  any custom display scale.
-- Avoid unrelated refactors when fixing a single issue. This repo does not
-  maintain a changelog.
+- The nav is a loaded barbell: each plate links to the section with the same
+  colour. Work red `#c4122f`, Sport blue `#0c4da2`, Made-up worlds yellow
+  `#f6c500`, Anime and books green `#006b3a`, Home white. Page is `#dde2e5`,
+  ink is `#101214`.
+- One typeface: Archivo (variable weight and width), from Google Fonts.
+- Respect `prefers-reduced-motion`.
 
 ## Deploy
 
 - `main` is the deployable branch. Vercel auto-deploys on push.
 - Production domain: `hsbhandari.com`. The former `theharshitsingh.com`
   domain redirects to it.
-- `vercel.json` holds redirect rules for subdomain shortcuts (`/tools`,
-  `/static`). Leave those alone unless explicitly asked. It does not hold a
-  www redirect; that is handled at the Vercel domain level.
+- Leave the `/tools` and `/static` redirects alone unless explicitly asked. The
+  www redirect is handled at the Vercel domain level.
 
 ## Memory About Harshit
 
@@ -137,6 +89,6 @@ but it is faster to catch locally.
   Bombay. **Not CS.** Always check before writing "CS student".
 - Year: **3rd year**, class of 2028.
 - GitHub: `harshitsinghbhandari`. Email: `harshit@hsbhandari.com`. X:
-  `the_hsbhandari` (verified against `lib/person.ts` `sameAs`; the old
+  `the_hsbhandari` (verified against the JSON-LD `sameAs` in `public/index.html`; the old
   `HSBhandari955` handle is stale, do not reuse it).
 - Hermes is Nous Research's, not his.

@@ -1,0 +1,17 @@
+# AI crawlers are explicitly allowed: this site wants to be read and cited.
+User-Agent: *
+User-Agent: GPTBot
+User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: Claude-Web
+User-Agent: Claude-SearchBot
+User-Agent: Claude-User
+User-Agent: PerplexityBot
+User-Agent: Google-Extended
+User-Agent: CCBot
+User-Agent: Bytespider
+Allow: /
+
+Host: https://hsbhandari.com
+Sitemap: https://hsbhandari.com/sitemap.xml
