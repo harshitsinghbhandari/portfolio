@@ -1,4 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "public",
   "redirects": [
     {
       "source": "/tools",
@@ -18,6 +23,33 @@
     {
       "source": "/static/:path*",
       "destination": "https://static.theharshitsingh.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "theharshitsingh.com"
+        }
+      ],
+      "destination": "https://hsbhandari.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.theharshitsingh.com"
+        }
+      ],
+      "destination": "https://hsbhandari.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path((?!tools|static|favicon\\.svg|hsb\\.jpg|campus-sunset\\.webp|robots\\.txt|sitemap\\.xml|manifest\\.webmanifest|llms\\.txt|opengraph-image\\.png|apple-icon\\.png).+)",
+      "destination": "/",
       "permanent": true
     }
   ]
